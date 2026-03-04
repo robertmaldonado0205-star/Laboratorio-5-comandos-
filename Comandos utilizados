@@ -1,0 +1,141 @@
+Comandos 5.1
+
+1) mkdir practica
+
+2) cd practica
+
+3) touch pruebas_{001..100}.txt
+
+4) ls
+
+5)ssh-keygen -t rsa -b 2048
+
+6) ssh-copy-id (usuario@ + ip)
+
+7) ssh ssh-copy-id (usuario@+ ip)
+
+8) clear
+
+9)sudo su
+
+10) sudo dnf install rsync* -Y
+
+11)sudo systemctl enable/start/status en ambas maquinas
+
+12-avz tarea robert@192.168.1.11:/home/robert/Desktop/
+
+13) copiar /Desktop/prueba Robert + ip :/home/Robert/Desktop
+
+14) nano automatico.sh rsync -avz /home/robert/Desktop/prueba Robert + ip :/home/Robert/Desktop
+
+15) cd prueba + touch pruebas_101.txt
+
+16)clear
+
+17) bash automatico.sh
+
+18) crontab -e
+
+19)*/1 * * * *  rsync -avz /home/robert/Desktop/prueba Robert + ip :/home/Robert/Desktop
+
+20)cd prueba
+
+21) touch touch pruebas_{102..112}.txt
+
+
+comandos practica 5.2
+
+1) sudo su
+
+2) dnf install pacemaker* pcs* corosync* -y 2
+
+3)systemctl enable -- now pcsd 2
+
+4)ifconfig
+
+5)hostnamectl set-hostname nodo 1 /2\
+
+6)nano /etc/host agregar la ip mas el nombre del nodo 2
+
+7)trabajar sobre el nodo principal
+
+8) passwd hacluster 2
+
+9)pcs host auth ip + nodo2 -u hacluster -p 1
+
+10)pcs cluster setup cluster_fedora + las ip
+
+11)pcs cluster star --all
+
+12)apagar dos reglas
+
+13)sudo pcs property set stonith-enabled=false
+
+14)sudo pcs property set no-quorum-policy=ignore
+
+15) sudo pcs resource create IPflotante ocf:heartbeat:IPaddr2 ip=10.0.0.111 cidr_netmask=24 nic=ens160 op monitor interval=30s
+
+
+16)pcs status
+
+17)systemctl enable pacemaker/ corosync
+
+18)clear
+
+19) ping -t ips
+
+
+
+
+Comandos 5.3
+
+1) dnf install httpd* keepalived* -y /2
+
+2) mkdir -p /var/www/server1/HTML /2
+
+3)nano /var/www/server1/HTML/index.html "copiar el código de la paguina" /2
+
+4)nano /etc/httpd/conf.d/server1.conf "copiar codigo del virtualhsot"/2
+
+5) systemctl enable httpd/start/status
+
+6)nano /etc/httpd/conf/httpd.conf = cambiar la parte lsiten *:80
+
+7)systemctl restart
+
+8)verificar con la ip en el buscador http://
+
+9) nano /ect/keepalived/keepalived.conf= borrar y copiar el nuevo código
+
+10)systemctl enable keepalived/restart
+
+11)setenforce 0
+
+12) en la configuración del server 2 del keepalived bajarle la prioridad a 100 y cmabiar el status de master a Backup
+
+13) systemctl enable keepalived/restart
+
+14) firewall-cmd --permanent  --add-port=80/tcp --zone=public
+
+    firewall-cmd --permanent  --add-service=http --zone=public
+ 
+     firewall-cmd --permanent  --add-service=http --zone=public
+
+    firewall-cmd --permanent  --add-protocol=vrrp  --zone=public
+
+      firewall-cmd --reload
+
+
+    en amabas maquina
+
+15) systemctl restart keepalived
+
+16) ip ad
+
+17) systemctl stop /disable/ firewall /2
+
+18) ip ad
+
+19) ir al navegador principal y poner la ip de la paguina creada
+
+20) simular caída systemctl stop keepalived
